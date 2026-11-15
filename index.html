@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QlsOS — Quick Light Secure OS</title>
+<meta name="description" content="QlsOS: a small capability microkernel written from scratch. Own bootloader, kernel, drivers and shell. x86 and ARM.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="QlsOS — Quick Light Secure OS">
+<meta property="og:description" content="A small capability microkernel written from scratch.">
+<link rel="canonical" href="https://qlsos.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://qlsos.github.io/"><meta property="og:image" content="https://qlsos.github.io/assets/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="QlsOS — Quick Light Secure OS"><meta name="twitter:image" content="https://qlsos.github.io/assets/img/og.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"QlsOS","description":"A small capability microkernel written from scratch.","codeRepository":"https://github.com/qlsdev/QlsOS","license":"https://www.mozilla.org/MPL/2.0/","url":"https://qlsos.github.io/"}</script>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/lasurpixel/lasurpixel.js"></script>
+<script src="data/metrics.js"></script>
+<script src="data/roadmap.js"></script>
+<script src="data/site.js"></script>
+<script src="data/docs-ru.js"></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="gl"><div class="wrap">
+ <a class="brand" href="#top"><img src="assets/img/logo-mark.svg" alt=""><span class="bn">Qls<b>OS</b></span></a>
+ <button id="menu" class="lp-ib" aria-label="Menu">☰</button>
+ <nav>
+  <a href="#principles">Principles</a><a href="#architecture">Architecture</a><a href="status/index.html" data-ru="Статус">Status</a><a href="#start" data-ru="Начало">Get started</a><a href="docs/index.html" data-ru="Документы">Docs</a>
+ </nav>
+ <div class="tl"><a class="lp-ib w" href="https://github.com/qlsdev/QlsOS">GitHub ↗</a><button id="lang" class="lp-ib w" aria-label="Language">RU</button><button id="theme" class="lp-ib" aria-label="Theme">◐</button></div>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+ <div class="jets" data-zh="1.5" data-zs=".18"></div>
+ <div class="plate"><img class="m" src="assets/img/logo-mark.svg" alt=""><img class="w" src="assets/img/wordmark.svg" alt="QlsOS — Quick Light Secure OS"></div>
+ <h1 class="lp-h1">An operating system built on <em>capabilities</em>.</h1>
+ <div class="hero-cta">
+ <p class="lead lp-sub">A small <b>capability microkernel</b> written from scratch: its own bootloader, kernel, drivers and shell. No third-party code.</p>
+ <div class="btns">
+  <a class="btn p" href="#start" data-ru="Быстрый старт">Quick start</a>
+  <a class="btn" href="docs/index.html" data-ru="Документация">Documentation</a>
+  <a class="btn" href="https://github.com/qlsdev/QlsOS">GitHub</a>
+ </div>
+ </div>
+ <div class="boot" role="img" aria-label="QlsOS boot log and shell session">
+  <div class="bar"><i></i><i></i><i></i><span data-ru="QlsOS · журнал загрузки">QlsOS · boot log</span></div>
+<pre><span class="ok">[ok]</span> PMM initialized: 15796/16384 frames free (managing first 64MB)
+<span class="ok">[ok]</span> Paging enabled (identity-mapped first 256MB)
+<span class="ok">[ok]</span> Timer initialized (100 Hz)
+<span class="ok">[ok]</span> Interrupts enabled
+<span class="ok">[ok]</span> Tasking initialized
+<span class="ok">[ok]</span> initrd: 2 file(s) loaded into ramfs
+<span class="ok">[ok]</span> VFS ready (backend: qlsfs)
+<span class="ok">[ok]</span> Syscalls installed (int 0x80: write/exit/sleep/yield)
+<span class="ok">[ok]</span> Per-process address spaces ready (kernel ring0-only; try 'proctest')
+<span class="ok">[ok]</span> ELF loader ready: 33 program(s) in ramfs (try 'exec hello')
+
+QlsOS shell. Type 'help' for a list of commands.
+<span class="ac">&gt;</span> dispatcher start
+dispatcher: started, 3 services up (try: dispatcher list)
+<span class="ac">&gt;</span> dispatcher list
+  0  echo  alive
+  1  count  alive
+  2  console  alive
+  3 services
+<span class="ac">&gt;</span></pre>
+ </div>
+</div>
+
+<div class="wrap"><div class="stats">
+ <div class="gl stat"><b>x86 + ARM</b><span>32-bit x86 · Cortex-A15</span></div>
+ <div class="gl stat"><b data-m="kib">≤ 83 KiB</b><span>kernel ceiling, target 64 KiB</span></div>
+ <div class="gl stat"><b>0</b><span>third-party libraries</span></div>
+ <div class="gl stat"><b>MPL-2.0</b><span>open source</span></div>
+</div></div>
+
+<section id="principles" class="open"><div class="wrap">
+ <h2>Principles</h2><p>Small, secure, fast program start, sized for constrained IoT devices.</p>
+ <div class="grid">
+  <div class="gl card"><h3>Channels and handles</h3><p>A handle is the only way to reach a kernel object. A task sees only what it was given; rights can only shrink, and a handle can be revoked or time-limited.</p></div>
+  <div class="gl card"><h3>No PIDs, no signals</h3><p>Programs start with <code>spawn</code>; the result arrives as one message. A task is stopped through its task handle. No <code>fork</code>, no <code>wait</code>.</p></div>
+  <div class="gl card"><h3>The system lives in userspace</h3><p>Dispatcher, console, keyboard and disk are ring-3 tasks. Even device access (ports, memory, IRQ) is a capability.</p></div>
+  <div class="gl card"><h3>64-bit clean, tested</h3><p>Every step is closed by a test (host-side under ASan/UBSan, or in QEMU). <code>make check64</code> guards the code for later ports.</p></div>
+ </div>
+
+ <h3 class="sub" id="why" data-ru="Чем отличается от других систем">How it differs from other systems</h3>
+ <div class="oscards"><article class="gl oc"><h3>Linux</h3><span class="bd" data-ru="Устоявшееся">Established</span><dl><div><dt data-ru="Ядро">Kernel</dt><dd data-ru="Монолитное">Monolithic</dd></div><div><dt data-ru="Модель доступа">Access model</dt><dd data-ru="Пользователи, файлы, биты прав">Users, files, permission bits</dd></div><div><dt data-ru="Драйверы">Drivers</dt><dd data-ru="В основном в ядре">Mostly in the kernel</dd></div><div><dt data-ru="Размер">Size</dt><dd data-ru="Большое, универсальное">Large, general purpose</dd></div></dl></article><article class="gl oc"><h3>seL4</h3><span class="bd" data-ru="Устоявшееся">Established</span><dl><div><dt data-ru="Ядро">Kernel</dt><dd data-ru="Микроядро">Microkernel</dd></div><div><dt data-ru="Модель доступа">Access model</dt><dd data-ru="Capabilities">Capabilities</dd></div><div><dt data-ru="Драйверы">Drivers</dt><dd data-ru="В userspace">In userspace</dd></div><div><dt data-ru="Размер">Size</dt><dd data-ru="Очень маленькое, формально проверено">Very small, formally verified</dd></div></dl></article><article class="gl oc"><h3>Zircon (Fuchsia)</h3><span class="bd" data-ru="Устоявшееся">Established</span><dl><div><dt data-ru="Ядро">Kernel</dt><dd data-ru="Микроядро">Microkernel</dd></div><div><dt data-ru="Модель доступа">Access model</dt><dd data-ru="Handles с правами">Handles with rights</dd></div><div><dt data-ru="Драйверы">Drivers</dt><dd data-ru="В userspace">In userspace</dd></div><div><dt data-ru="Размер">Size</dt><dd data-ru="Часть полной ОС">Part of a full OS</dd></div></dl></article><article class="gl oc me"><h3>QlsOS</h3><span class="bd" data-ru="Молодое · v0.x">Young · v0.x</span><dl><div><dt data-ru="Ядро">Kernel</dt><dd data-ru="Capability-микроядро">Capability microkernel</dd></div><div><dt data-ru="Модель доступа">Access model</dt><dd data-ru="Handles: права только сужаются, отзыв, срок жизни">Handles: rights only shrink, revocable, time-limited</dd></div><div><dt data-ru="Драйверы">Drivers</dt><dd data-ru="Консоль, клавиатура, диск в ring 3; пока есть запасной драйвер в ядре">Console, keyboard, disk in ring 3; kernel fallback for now</dd></div><div><dt data-ru="Размер">Size</dt><dd data-ru="Ядро ≤ 64 KiB к v1.0.0">Kernel ≤ 64 KiB for v1.0.0</dd></div></dl></article></div>
+ <div class="gl warn"><b data-ru="Не реализовано:">Not implemented:</b> <span data-ru="сети, графики и SMP нет. v1.0.0 остаётся 32-битным x86.">no networking, no graphics, no SMP. v1.0.0 stays 32-bit x86.</span></div>
+</div></section>
+
+<section id="architecture" class="open"><div class="wrap">
+ <h2>Architecture</h2><p>The kernel keeps only memory, tasks, scheduling, interrupts, handles, channels and the loader. Everything else talks over channels.</p>
+ <div class="arch">
+  <div class="gl layer"><small>ring 3 · userspace</small><div class="row"><button class="chip" data-k="dispatcher">dispatcher</button><button class="chip" data-k="consoled">consoled</button><button class="chip" data-k="kbdd">kbdd</button><button class="chip" data-k="atad">atad</button><button class="chip" data-k="sh">sh</button><button class="chip" data-k="programs">programs</button></div></div>
+  <div class="chan">▲ channels &amp; handles ▼</div>
+  <div class="gl layer k"><small>ring 0 · kernel (common code)</small><div class="row"><button class="chip" data-k="memory">memory</button><button class="chip" data-k="tasks">tasks</button><button class="chip" data-k="handles">handles</button><button class="chip" data-k="channels">channels</button><button class="chip" data-k="ELF loader">ELF loader</button></div></div>
+  <div class="chan">▲ hal.h ▼</div>
+  <div class="gl layer"><small>ports</small><div class="row"><button class="chip" data-k="x86 (32-bit)">x86 (32-bit)</button><button class="chip" data-k="ARM (QEMU virt)">ARM (QEMU virt)</button><button class="chip" data-k="more after v1.0.0">more after v1.0.0</button></div></div>
+ </div>
+
+ <div class="gl detail" id="detail"><h3>System components</h3><p>Select a component to see its role and which channels it uses.</p></div>
+ <div class="tools"><button class="btn" id="trace">▶ Show message path</button><span id="tracetxt">sh → channel → consoled → screen</span></div>
+ </div></section>
+
+<section id="status" class="open"><div class="wrap">
+ <h2>Status</h2>
+ <p><span>Road to <b>v1.0.0</b>, six blocks.</span> <b id="stcount"></b></p>
+ <div class="pipe" id="steps"></div>
+
+ <div class="btns"><a class="btn p" href="status/index.html" data-ru="Дорожная карта, цифры и железо">Roadmap, numbers and hardware</a></div>
+</div></section>
+
+<section id="start" class="open"><div class="wrap">
+ <h2 data-ru="Начало работы">Get started</h2><p>Linux or Windows + WSL. Needs <code>nasm</code>, <code>gcc -m32</code>, <code>make</code>, <code>qemu-system-i386</code>, <code>python3</code>.</p>
+ <div class="two">
+<pre data-copy="sudo apt install nasm build-essential gcc-multilib python3 qemu-system-x86
+git clone https://github.com/qlsdev/QlsOS && cd QlsOS
+make run"><span class="c"># build and run in QEMU</span>
+sudo apt install nasm build-essential \
+  gcc-multilib python3 qemu-system-x86
+git clone https://github.com/qlsdev/QlsOS
+cd QlsOS &amp;&amp; make run</pre>
+<pre data-copy="help
+exec hello
+dispatcher start
+sh"><span class="c"># first steps in the shell</span>
+help          <span class="c"># topics</span>
+exec hello    <span class="c"># ring-3 program</span>
+dispatcher start
+sh            <span class="c"># shell in ring 3</span></pre>
+ </div>
+ <div class="btns"><a class="btn p" href="download/index.html">Open the download page</a><a class="btn" href="docs/readme.html" data-ru="Читать обзор">Read the overview</a></div>
+</div></section>
+
+<section id="docs" class="open"><div class="wrap">
+ <h2>Documentation</h2><p>Architecture contract, HAL design, hardware checklist and more, with search.</p>
+ <div class="grid"><a class="gl card" href="docs/readme.html"><small>README.md</small><h3>Overview</h3><p>What works today, quick start, limits.</p></a><a class="gl card" href="docs/contract.html"><small>ARCHITECTURE.md</small><h3>Architecture contract</h3><p>Handles, channels, spawn, goals and tests. Start here.</p></a><a class="gl card" href="docs/hal-design.html"><small>docs/hal-design.md</small><h3>HAL design</h3><p>The contract between common code and ports.</p></a><a class="gl card" href="docs/hardware-checklist.html"><small>docs/hardware-checklist.md</small><h3>Hardware checklist</h3><p>Running on a real PC.</p></a></div>
+ <div class="btns"><a class="btn p" href="docs/index.html">All documents</a><a class="btn" href="https://github.com/qlsdev/QlsOS/issues" data-ru="Открыть issue">Open an issue</a><a class="btn" href="https://github.com/qlsdev/QlsOS" data-ru="Смотреть на GitHub">View on GitHub</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© QlsOS · <a href="https://github.com/qlsdev/QlsOS#MPL-2.0-1-ov-file">MPL-2.0</a></span><span><a href="lasurpixel/index.html" data-ru="Дизайн-система LasurPixel">LasurPixel design system</a> · <a href="https://github.com/qlsdev/QlsOS">Source on GitHub ↗</a></span></div></footer>
+</body>
+</html>
