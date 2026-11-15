@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LasurPixel — the QlsOS design system</title>
+<meta name="description" content="LasurPixel: tokens, components and rules of the QlsOS site. Engineering sheets, one type scale, transform-only motion and three quality tiers chosen by a live FPS check.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="LasurPixel — the QlsOS design system"><meta property="og:description" content="Tokens, components and rules of the QlsOS site, rendered live.">
+<link rel="canonical" href="https://qlsos.github.io/lasurpixel/"><meta property="og:image" content="https://qlsos.github.io/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/lasurpixel/showcase.css">
+<script src="../assets/lasurpixel/lasurpixel.js"></script>
+<script src="../assets/js/i18n.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/lasurpixel/showcase.js" defer></script>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="gl"><div class="wrap">
+ <a class="brand" href="../index.html#top"><img src="../assets/img/logo-mark.svg" alt=""><span class="bn">Qls<b>OS</b></span></a>
+ <button id="menu" class="lp-ib" aria-label="Menu">☰</button>
+ <nav>
+  <a href="../index.html#principles">Principles</a><a href="../index.html#architecture">Architecture</a><a href="../status/index.html" data-ru="Статус">Status</a><a href="../index.html#start" data-ru="Начало">Get started</a><a href="../docs/index.html" data-ru="Документы">Docs</a><a class="on" href="./">LasurPixel</a>
+ </nav>
+ <div class="tl"><a class="lp-ib w" href="https://github.com/qlsdev/QlsOS">GitHub ↗</a><button id="lang" class="lp-ib w" aria-label="Language">RU</button><button id="theme" class="lp-ib" aria-label="Theme">◐</button></div>
+</div></header>
+<main id="top">
+<div class="wrap sc-head">
+ <h1 class="lp-h1">LasurPixel</h1>
+ <p class="lead lp-sub" data-ru="Дизайн-система сайта QlsOS. Три материала — стекло, металл, чернила. Один источник света. Одна шкала шрифтов. Движение только через transform и opacity. И страница, которая сама замеряет FPS и снимает лишнее на слабых ПК.">The design system of the QlsOS site: three materials — glass, metal, ink — one light, one type scale, motion that touches only transform and opacity, and a page that measures its own FPS and sheds weight on weak PCs.</p>
+ <p class="sc-meta" data-ru="v3.0 · без зависимостей · 2 файла: site.css, lasurpixel.js · всё ниже собрано теми же классами, что и сайт">v3.0 · no dependencies · two files: site.css, lasurpixel.js · everything below is built from the same classes as the site</p>
+ <div class="sc-idx" role="navigation" aria-label="Sections"><a href="#quality"><b>L-01</b><span data-ru="Качество">Quality</span></a><a href="#colour"><b>L-02</b><span data-ru="Цвет">Colour</span></a><a href="#type"><b>L-03</b><span data-ru="Шрифты">Type</span></a><a href="#wrappers"><b>L-04</b><span data-ru="Обёртки">Wrappers</span></a><a href="#components"><b>L-05</b><span data-ru="Компоненты">Components</span></a><a href="#motion"><b>L-06</b><span data-ru="Движение">Motion</span></a><a href="#use"><b>L-07</b><span data-ru="Подключение">Use it</span></a></div>
+</div>
+
+<section id="quality" class="open"><div class="wrap">
+ <h2 data-ru="Адаптивное качество">Adaptive quality</h2>
+ <p data-ru="При загрузке замеряется FPS и выбирается High, Medium или Low. Ниже тот же замер в реальном времени — переключите уровень и посмотрите на звёзды, размытие и прокрутку.">On load the page measures FPS and picks High, Medium or Low. Below is the same measurement running live. Switch a tier and watch the stars, the blur and the scroll change.</p>
+ <div class="meter">
+  <div class="n"><span id="q-fps">—</span><small>fps</small></div>
+  <dl><div><dt data-ru="уровень">tier</dt><dd id="q-tier">—</dd></div><div><dt data-ru="звёзд">stars</dt><dd id="q-stars">—</dd></div><div><dt data-ru="p90 кадра, мс">p90 frame, ms</dt><dd id="q-p90">—</dd></div></dl>
+  <div class="mbar" role="presentation"><i id="q-bar"></i></div>
+ </div>
+ <div class="seg" role="group" aria-label="Quality"><button type="button" data-q="auto" aria-pressed="false">auto</button><button type="button" data-q="high" aria-pressed="false">high</button><button type="button" data-q="medium" aria-pressed="false">medium</button><button type="button" data-q="low" aria-pressed="false">low</button></div>
+ <p class="sc-note" data-ru="Auto замеряет ~1 с после загрузки, потом ещё два раза коротко проверяет и при просадке спускается на ступень ниже. Результат хранится в localStorage (ключ qa). Слабое железо (≤2 ядер или ≤2 ГБ) выше Medium не поднимается. Для проверки: добавьте ?q=low к адресу любой страницы.">Auto measures about a second after load, re-checks twice and steps down if frames still drop. The result is kept in localStorage (key qa). Weak hardware (≤2 cores or ≤2 GB) never goes above Medium. To test any page, add <code>?q=low</code> to its address.</p>
+ <div class="tw"><table class="tbl qt"><thead><tr><th data-ru="Что меняется">What changes</th><th data-c="high">High</th><th data-c="medium">Medium</th><th data-c="low">Low</th></tr></thead><tbody>
+  <tr><th scope="row" data-ru="Звёзды">Stars</th><td data-c="high">100% · ≤ 240</td><td data-c="medium">45%</td><td data-c="low">16%</td></tr>
+  <tr><th scope="row" data-ru="Холст, пикселей на CSS-пиксель">Canvas pixel ratio</th><td data-c="high">≤ 2</td><td data-c="medium">1</td><td data-c="low">1</td></tr>
+  <tr><th scope="row" data-ru="Мерцание звёзд">Star twinkle</th><td data-c="high">30 fps</td><td data-c="medium">20 fps</td><td data-c="low" data-ru="статика">still</td></tr>
+  <tr><th scope="row" data-ru="Размытие панелей">Panel blur</th><td data-c="high">16 px</td><td data-c="medium">8 px</td><td data-c="low" data-ru="нет">none</td></tr>
+  <tr><th scope="row" data-ru="Дрейф сияния">Aurora drift</th><td data-c="high" data-ru="вкл">on</td><td data-c="medium" data-ru="медленно">slow</td><td data-c="low" data-ru="выкл">off</td></tr>
+  <tr><th scope="row" data-ru="Подсветка под курсором">Pointer spotlight</th><td data-c="high" data-ru="вкл">on</td><td data-c="medium" data-ru="вкл">on</td><td data-c="low" data-ru="выкл">off</td></tr>
+  <tr><th scope="row" data-ru="Инерция колеса мыши">Inertial wheel scroll</th><td data-c="high" data-ru="вкл">on</td><td data-c="medium" data-ru="вкл">on</td><td data-c="low" data-ru="выкл">off</td></tr>
+  <tr><th scope="row" data-ru="Слои глубины при прокрутке">Scroll-depth layers</th><td data-c="high" data-ru="вкл">on</td><td data-c="medium" data-ru="вкл">on</td><td data-c="low" data-ru="выкл">off</td></tr>
+  <tr><th scope="row" data-ru="Смена темы">Theme switch</th><td data-c="high">view transition</td><td data-c="medium">fade</td><td data-c="low" data-ru="сразу">instant</td></tr>
+  <tr><th scope="row">WebGL (<code>LP.gl</code>)</th><td data-c="high" data-ru="разрешён">allowed</td><td data-c="medium" data-ru="выкл">off</td><td data-c="low" data-ru="выкл">off</td></tr>
+ </tbody></table></div>
+ <p class="sc-note" data-ru="Сейчас на сайте нет WebGL-слоя: звёзды рисуются на 2D-холсте. Флаг LP.gl уже готов и закрывает любой будущий WebGL-слой на Medium и Low.">There is no WebGL layer on the site yet: the stars are drawn on a 2D canvas. The <code>LP.gl</code> flag is the gate any future WebGL layer must respect, so it stays off on Medium and Low.</p>
+</div></section>
+
+<section id="colour" class="open"><div class="wrap">
+ <h2 data-ru="Цвет">Colour</h2>
+ <p data-ru="Электрический синий, бирюзовый акцент и три материала. Значения читаются из CSS прямо сейчас — смените тему, и они обновятся.">Electric blue, one teal accent and three materials. Values are read from the CSS right now: switch the theme and they update.</p>
+ <div class="sws">
+  <div class="sw" data-v="--bg"><i style="background:var(--bg)"></i><b>--bg</b><span></span><small data-ru="Фон страницы">Page background</small></div>
+  <div class="sw" data-v="--metal"><i style="background:var(--metal)"></i><b>--metal</b><span></span><small data-ru="Металл: кнопки и переключатели">Metal: buttons and switches</small></div>
+  <div class="sw" data-v="--ink"><i style="background:var(--ink)"></i><b>--ink</b><span></span><small data-ru="Чернила: терминал и код">Ink: terminal and code</small></div>
+  <div class="sw" data-v="--fg"><i style="background:var(--fg)"></i><b>--fg</b><span></span><small data-ru="Основной текст">Text</small></div>
+  <div class="sw" data-v="--dim"><i style="background:var(--dim)"></i><b>--dim</b><span></span><small data-ru="Второстепенный текст и подписи">Secondary text and captions</small></div>
+  <div class="sw" data-v="--bd"><i style="background:var(--bd)"></i><b>--bd</b><span></span><small data-ru="Тонкие линии и рамки">Hairlines and frames</small></div>
+  <div class="sw" data-v="--ac"><i style="background:var(--ac)"></i><b>--ac</b><span></span><small data-ru="Синий: ссылки, прогресс, «готово»">Blue: links, progress, done</small></div>
+  <div class="sw" data-v="--ac2"><i style="background:var(--ac2)"></i><b>--ac2</b><span></span><small data-ru="Светлый синий для подписей">Light blue for captions</small></div>
+  <div class="sw" data-v="--vi"><i style="background:var(--vi)"></i><b>--vi</b><span></span><small data-ru="Фиолетовый в градиентах">Violet in gradients</small></div>
+  <div class="sw" data-v="--now"><i style="background:var(--now)"></i><b>--now</b><span></span><small data-ru="Бирюзовый: то, что происходит сейчас">Teal: what is happening right now</small></div>
+ </div>
+</div></section>
+
+<section id="type" class="open"><div class="wrap">
+ <h2 data-ru="Шрифты">Type</h2>
+ <p data-ru="Inter для текста, JetBrains Mono для подписей и цифр. Восемь ступеней, у каждой своя роль. Цифры там, где они выстраиваются в столбцы, — табличные.">Inter for text, JetBrains Mono for captions and numbers. Eight steps, each with one job. Digits that line up in columns are tabular.</p>
+ <div class="ty" data-fs><div><b>--fs-8</b><span></span> · hero</div><p style="font-size:var(--fs-8);font-weight:800;letter-spacing:-.04em;line-height:1.05">Capability microkernel</p></div>
+ <div class="ty" data-fs><div><b>--fs-7</b><span></span> · section title</div><p style="font-size:var(--fs-7);font-weight:800;letter-spacing:-.04em;line-height:1.05">Engineering sheets</p></div>
+ <div class="ty" data-fs><div><b>--fs-6</b><span></span> · block title</div><p style="font-size:var(--fs-6);font-weight:700;letter-spacing:-.024em">Handles and channels</p></div>
+ <div class="ty" data-fs><div><b>--fs-5</b><span></span> · lead, card title</div><p style="font-size:var(--fs-5);font-weight:700;letter-spacing:-.024em">Rights can only shrink</p></div>
+ <div class="ty" data-fs><div><b>--fs-4</b><span></span> · body</div><p style="font-size:var(--fs-4)">A task sees only what it was given.</p></div>
+ <div class="ty" data-fs><div><b>--fs-3</b><span></span> · card copy, secondary</div><p style="font-size:var(--fs-3)">Dispatcher, console, keyboard and disk are ring-3 tasks.</p></div>
+ <div class="ty mono" data-fs><div><b>--fs-2</b><span></span> · small UI</div><p style="font-size:var(--fs-2)">ring 3 · userspace · channel</p></div>
+ <div class="ty mono" data-fs><div><b>--fs-1</b><span></span> · captions, labels</div><p style="font-size:var(--fs-1)">Q-03 · sheet 03 / 07</p></div>
+ <h3 class="sc-sub" data-ru="Табличные цифры">Tabular numerals</h3>
+ <div class="num2"><div><small data-ru="по умолчанию">default</small><p>1111  19,005
+8888  83,3 KiB</p></div><div><small>font-variant-numeric: tabular-nums</small><p class="t">1111  19,005
+8888  83,3 KiB</p></div></div>
+ <p class="sc-note" data-ru="Применяется к .num, .stat b, таблицам, кодам и шкалам. Числа не прыгают, когда меняются.">Applied to <code>.num</code>, <code>.stat b</code>, tables, code and meters, so numbers do not jitter as they change.</p>
+</div></section>
+
+<section id="wrappers" class="open"><div class="wrap">
+ <h2 data-ru="Обёртки">Wrappers</h2>
+ <p data-ru="Никаких таблеток. Большие обёртки — 16–20 px, элементы управления — 8–10 px, метки — 4–6 px. Сайт использует «без коробки»; лист и линейка — для редкого блока, которому нужна рамка или заметка на полях.">No pills. Big wrappers are 16–20 px, controls 8–10 px, tags 4–6 px. The site uses the open wrapper; sheet and ruled are for the rare block that needs a frame or a margin note.</p>
+ <div class="wd">
+  <div class="lp-sheet" style="--ts:#2f9bff"><div class="cap"><b>Q-01</b><span>sheet</span><i></i><span>.lp-sheet</span></div><h4 data-ru="Лист">Sheet</h4><p data-ru="Рамка в волосок, угловые метки, подпись сверху. Для схем, таблиц и всего, что нужно «закрепить».">Hairline frame, corner marks, a caption strip. For diagrams, tables and anything that needs pinning down.</p></div>
+  <div class="lp-open" style="--ts:#6a8bff"><div class="cap"><b>Q-02</b><span>open</span><i></i><span>.lp-open</span></div><h4 data-ru="Без коробки">Open</h4><p data-ru="Только линия сверху и подпись. Содержимое лежит прямо на странице. Для списков и чисел.">Only a line on top and a caption. The content sits on the page itself. For lists and numbers.</p></div>
+  <div class="lp-ruled" style="--ts:#19d3c5"><div class="cap"><b>Q-03</b><span>ruled</span><i></i><span>.lp-ruled</span></div><h4 data-ru="С линейкой">Ruled</h4><p data-ru="Одна цветная линия слева, волоски сверху и снизу. Как заметка на полях.">One coloured rule on the left, hairlines above and below. Like a margin note.</p></div>
+ </div>
+ <h3 class="sc-sub" data-ru="Радиусы">Radii</h3>
+ <div class="rad">
+  <div data-r style="border-radius:var(--r-sheet)"><b>--r-sheet</b><span></span></div>
+  <div data-r style="border-radius:var(--r-card)"><b>--r-card</b><span></span></div>
+  <div data-r style="border-radius:var(--r-ctl)"><b>--r-ctl</b><span></span></div>
+  <div data-r style="border-radius:var(--r-tag)"><b>--r-tag</b><span></span></div>
+ </div>
+ <p class="sc-note" data-ru="Секция получает класс .open (по умолчанию для сайта) или .ruled; подпись .cap и номер .ghost лежат внутри обёртки.">On a page, a <code>section</code> takes <code>.open</code> or <code>.ruled</code>; the <code>.cap</code> strip and the <code>.ghost</code> sheet number live inside its wrapper.</p>
+</div></section>
+
+<section id="components" class="open"><div class="wrap">
+ <h2 data-ru="Компоненты">Components</h2>
+ <p data-ru="Слева — имя и классы, справа — живой компонент. Наведите курсор: подсветка следует за указателем.">Name and classes on the left, the live component on the right. Hover them: the highlight follows the pointer.</p>
+ <div class="spec"><div class="k"><b>Buttons</b>.btn.p · .btn · .btn.gh · .lp-ib</div><div class="demo"><a class="btn p" href="#components">Primary</a><button class="btn" type="button">Default</button><button class="btn gh" type="button">Ghost</button><button class="lp-ib" type="button" aria-label="Icon">◐</button><button class="lp-ib w" type="button">GitHub ↗</button></div></div><div class="spec"><div class="k"><b>Chips</b>.chip · .on · .hot</div><div class="demo"><button class="chip" type="button">dispatcher</button><button class="chip" type="button">consoled</button><button class="chip on" type="button">kbdd</button><button class="chip hot" type="button">atad</button></div></div><div class="spec"><div class="k"><b>Status tags</b>.pr u.done · .now</div><div class="demo"><span class="pr"><u class="done">Done</u><u class="now">In progress</u><u>Planned</u></span></div></div><div class="spec"><div class="k"><b>Card</b>.gl.card</div><div class="demo"><div class="gl card"><small>docs/hal-design.md</small><h3>HAL design</h3><p>The contract between common code and ports.</p></div><div class="gl card"><small>ARCHITECTURE.md</small><h3>Architecture contract</h3><p>Handles, channels, spawn, goals and tests.</p></div></div></div><div class="spec"><div class="k"><b>Stats</b>.stats > .gl.stat</div><div class="demo"><div class="stats"><div class="gl stat"><b>x86 + ARM</b><span>32-bit x86 · Cortex-A15</span></div><div class="gl stat"><b>64 KiB</b><span>kernel target</span></div><div class="gl stat"><b>0</b><span>third-party libraries</span></div></div></div></div><div class="spec"><div class="k"><b>Progress</b>.pg i · --s</div><div class="demo"><div class="pg" role="img" aria-label="63%"><i style="--s:.63"></i></div></div></div><div class="spec"><div class="k"><b>Steps</b>.step · .done · .now</div><div class="demo col"><div class="gl step done"><em>A</em><strong>Preparation</strong><span>Done</span></div><div class="gl step now"><em>E</em><strong>Disk and programs</strong><span>In progress</span></div><div class="gl step"><em>F</em><strong>Release</strong><span>Planned</span></div></div></div><div class="spec"><div class="k"><b>Roadmap rows</b>.rg · .done · .now · .plan</div><div class="demo"><div class="gl rg done" style="min-width:min(100%,330px)"><u class="bar"></u><b>29</b><span>ATA as a service task</span><div class="mt"><em>E</em><i>Done</i></div></div><div class="gl rg now" style="min-width:min(100%,330px)"><u class="bar"></u><b>30</b><span>QlsFS directories, space reclaim</span><div class="mt"><em>E</em><i>In progress</i></div></div></div></div><div class="spec"><div class="k"><b>Hardware card</b>.gl.mc</div><div class="demo"><article class="gl mc"><h3>QEMU x86</h3><p class="s2">32 MB … 3.5 GB RAM</p><dl><div><dt>Boot</dt><dd><span class="ok">ok</span></dd></div><div><dt>Keyboard</dt><dd><span class="ok">ok</span></dd></div><div><dt>Disk seen</dt><dd><span class="ok">ok</span></dd></div><div><dt>Reboot / off</dt><dd><span class="ok">ok</span> / <span class="no">no</span></dd></div></dl></article></div></div><div class="spec"><div class="k"><b>Table</b>.tbl</div><div class="demo"><div class="tw"><table class="tbl"><thead><tr><th>Handle</th><th>Rights</th><th>Revocable</th></tr></thead><tbody><tr><th scope="row">console</th><td>send</td><td>yes</td></tr><tr><th scope="row">disk ports</th><td>io</td><td>yes</td></tr><tr><th scope="row">task</th><td>stop</td><td>no</td></tr></tbody></table></div></div></div><div class="spec"><div class="k"><b>Code</b>pre · code</div><div class="demo col"><code>spawn</code><pre data-copy="qlsos&gt; exec hello&#10;qlsos&gt; dispatcher start&#10;qlsos&gt; sh">qlsos&gt; exec hello
+qlsos&gt; dispatcher start
+qlsos&gt; sh</pre></div></div><div class="spec"><div class="k"><b>Note</b>.gl.warn</div><div class="demo"><div class="gl warn" style="width:100%"><b>Legacy BIOS only.</b> Pure UEFI is not supported yet.</div></div></div>
+</div></section>
+
+<section id="motion" class="open"><div class="wrap">
+ <h2 data-ru="Движение">Motion</h2>
+ <p data-ru="Анимируется только transform и opacity — то, что браузер делает на видеокарте. Прокрутка двигает слои на разной глубине; блоки не выезжают.">Only transform and opacity animate — what the browser does on the GPU. Scrolling moves layers at different depths; blocks do not slide in.</p>
+ <button class="btn p" type="button" id="mo-play" data-ru="Показать">Play</button>
+ <div class="mo"><div><small>translate3d</small><i class="a"></i></div><div><small>opacity</small><i class="b"></i></div><div><small>scale</small><i class="c"></i></div></div>
+ <div class="tok"><div><b>--ease</b><span>cubic-bezier(.22, 1, .36, 1)</span></div><div><b>120 ms</b><span data-ru="нажатие">press</span></div><div><b>250 ms</b><span data-ru="кнопки и переключатели">buttons and switches</span></div><div><b>600 ms</b><span data-ru="подсветка, смена блоков">spotlight, panel swap</span></div><div><b>1200 ms</b><span data-ru="шкалы прогресса (scaleX)">progress bars (scaleX)</span></div></div>
+ <h3 class="sc-sub" data-ru="Глубина от прокрутки">Scroll depth</h3>
+ <div class="stage"><span class="lyr far" data-z="2.4">far · z 2.4</span><span class="lyr mid" data-z="0">page · z 0</span><span class="lyr near" data-z="-2.4">near · z −2.4</span></div>
+ <p class="sc-note" data-ru="Прокрутите страницу: далёкий слой отстаёт, близкий убегает вперёд. Так же устроены звёзды и сияние.">Scroll the page: the far layer lags, the near one runs ahead. Stars and the aurora work the same way.</p>
+ <ul class="rules">
+  <li data-ru="Только transform и opacity. Ширина, высота, цвет, тени и фильтры не анимируются.">Only transform and opacity. Width, height, colour, shadows and filters are never animated.</li>
+  <li data-ru="Шкалы прогресса растягиваются через scaleX и переменную --s, а не через width.">Progress bars stretch with <code>scaleX</code> and <code>--s</code>, not <code>width</code>.</li>
+  <li data-ru="Один «момент» при загрузке и ответ на действие человека. Никаких выезжающих секций.">One moment on load and answers to a person’s action. No sections sliding in.</li>
+  <li class="no" data-ru="prefers-reduced-motion выключает слои глубины, дрейф и переходы.">prefers-reduced-motion switches off depth layers, drift and transitions.</li>
+ </ul>
+</div></section>
+
+<section id="use" class="open"><div class="wrap">
+ <h2 data-ru="Подключение">Use it</h2>
+ <p data-ru="Скрипт идёт в head: он ставит тему и уровень качества до первой отрисовки.">The script goes in the <code>head</code>: it sets the theme and the quality tier before the first paint.</p>
+ <pre data-copy="&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/css/site.css&quot;&gt;&#10;&lt;script src=&quot;assets/lasurpixel/lasurpixel.js&quot;&gt;&lt;/script&gt;">&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/css/site.css&quot;&gt;
+&lt;script src=&quot;assets/lasurpixel/lasurpixel.js&quot;&gt;&lt;/script&gt;</pre>
+ <h3 class="sc-sub" data-ru="Разметка">Markup</h3>
+ <pre data-copy="&lt;section class=&quot;open&quot;&gt;            &lt;!-- or class=&quot;ruled&quot;; no class = sheet --&gt;&#10;  &lt;div class=&quot;wrap&quot;&gt;&#10;    &lt;div class=&quot;cap&quot;&gt;&lt;b&gt;Q-01&lt;/b&gt;&lt;span&gt;Name&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;sheet 01 / 12&lt;/span&gt;&lt;/div&gt;&#10;    &lt;span class=&quot;ghost&quot; aria-hidden=&quot;true&quot;&gt;01&lt;/span&gt;&#10;    &lt;h2&gt;Title&lt;/h2&gt;&#10;  &lt;/div&gt;&#10;&lt;/section&gt;&#10;&lt;div class=&quot;jets&quot; data-zh=&quot;1.5&quot;&gt;&lt;/div&gt;   &lt;!-- depth: data-z inside blocks, data-zh in the hero --&gt;">&lt;section class=&quot;open&quot;&gt;            &lt;!-- or class=&quot;ruled&quot;; no class = sheet --&gt;
+  &lt;div class=&quot;wrap&quot;&gt;
+    &lt;div class=&quot;cap&quot;&gt;&lt;b&gt;Q-01&lt;/b&gt;&lt;span&gt;Name&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;sheet 01 / 12&lt;/span&gt;&lt;/div&gt;
+    &lt;span class=&quot;ghost&quot; aria-hidden=&quot;true&quot;&gt;01&lt;/span&gt;
+    &lt;h2&gt;Title&lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;div class=&quot;jets&quot; data-zh=&quot;1.5&quot;&gt;&lt;/div&gt;   &lt;!-- depth: data-z inside blocks, data-zh in the hero --&gt;</pre>
+ <h3 class="sc-sub" data-ru="Качество из кода">Quality from code</h3>
+ <pre data-copy="LP.tier                      // &#x27;high&#x27; | &#x27;medium&#x27; | &#x27;low&#x27;&#10;LP.setQuality(&#x27;low&#x27;)         // or &#x27;auto&#x27;&#10;LP.onQuality(t =&gt; { /* tier changed */ })&#10;const stop = LP.meter(({fps}) =&gt; {})   // live FPS, call stop() when done">LP.tier                      // &#x27;high&#x27; | &#x27;medium&#x27; | &#x27;low&#x27;
+LP.setQuality(&#x27;low&#x27;)         // or &#x27;auto&#x27;
+LP.onQuality(t =&gt; { /* tier changed */ })
+const stop = LP.meter(({fps}) =&gt; {})   // live FPS, call stop() when done</pre>
+</div></section>
+
+</main>
+<footer class="gl"><div class="wrap"><span>© QlsOS · <a href="https://github.com/qlsdev/QlsOS#MPL-2.0-1-ov-file">MPL-2.0</a></span><span><a href="../index.html" data-ru="На главную">Back to the site</a> · <a href="https://github.com/qlsdev/QlsOS">Source on GitHub ↗</a></span></div></footer>
+</body>
+</html>
