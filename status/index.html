@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Status — QlsOS</title>
+<meta name="description" content="QlsOS status: roadmap to v1.0.0, project numbers and tested hardware.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="QlsOS — Quick Light Secure OS">
+<meta property="og:description" content="A small capability microkernel written from scratch.">
+<link rel="canonical" href="https://qlsos.github.io/status/"><meta property="og:image" content="https://qlsos.github.io/assets/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/lasurpixel/lasurpixel.js"></script>
+<script src="../data/metrics.js"></script>
+<script src="../data/roadmap.js"></script>
+<script src="../data/site.js"></script>
+<script src="../assets/js/i18n.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="gl"><div class="wrap">
+ <a class="brand" href="../index.html#top"><img src="../assets/img/logo-mark.svg" alt=""><span class="bn">Qls<b>OS</b></span></a>
+ <button id="menu" class="lp-ib" aria-label="Menu">☰</button>
+ <nav>
+  <a href="../index.html#principles">Principles</a><a href="../index.html#architecture">Architecture</a><a class="on" href="index.html" data-ru="Статус">Status</a><a href="../index.html#start" data-ru="Начало">Get started</a><a href="../docs/index.html" data-ru="Документы">Docs</a>
+ </nav>
+ <div class="tl"><a class="lp-ib w" href="https://github.com/qlsdev/QlsOS">GitHub ↗</a><button id="lang" class="lp-ib w" aria-label="Language">RU</button><button id="theme" class="lp-ib" aria-label="Theme">◐</button></div>
+</div></header>
+
+<main><div class="wrap page"><h1 data-ru="Статус">Status</h1><p style="color:var(--dim);font-size:19px;max-width:700px" data-ru="Где проект сейчас: путь до v1.0.0, цифры и проверенное железо.">Where the project is: the road to v1.0.0, the numbers and the hardware that has been tested.</p></div>
+<section id="roadmap" class="open"><div class="wrap">
+ <h2 data-ru="Дорожная карта">Roadmap</h2>
+ <p><span data-ru="Цели 1–46 из списка задач и то, что после v1.0.0. Выполнено:" >Goals 1–46 from the task list, and what comes after v1.0.0. Done:</span> <b id="rcount"></b></p>
+ <div class="pg"><i id="rpg"></i></div>
+ <div class="fl" id="rf1"></div><div class="fl" id="rf2"></div>
+ <div class="rlist" id="rlist"></div>
+</div></section>
+
+<section id="metrics" class="open"><div class="wrap">
+ <h2>By the numbers</h2><p><span>Read from the source tree by <code>tools/gen_metrics.py</code>.</span> <span id="mupd"></span></p>
+ <div class="mgrid" id="mgrid"></div>
+ <div class="gl bar2"><b>Kernel size budget</b><div class="t"><i id="bnow"></i><u id="btgt"></u></div><small id="btxt">Ceiling now vs. the 64 KiB target for v1.0.0 (the ceiling is an upper bound checked by <code>make ksize</code>).</small></div>
+</div></section>
+
+<section id="hardware" class="open"><div class="wrap">
+ <h2 data-ru="Таблица железа">Hardware</h2>
+ <p data-ru="Проверенные конфигурации. Каждая строка получена по чек-листу запуска на реальной машине.">Tested configurations. Each row comes from the real-machine checklist.</p>
+ <div class="hwcards" id="hwbody"></div>
+ <div class="grid" style="margin-top:22px">
+  <div class="gl card"><h3 data-ru="Нужен BIOS">Legacy BIOS only</h3><p data-ru="Загрузка через BIOS (int 0x13): нужен legacy BIOS или UEFI с CSM. Чистый UEFI не поддержан.">Boots through BIOS (int 0x13): needs legacy BIOS or UEFI with CSM. Pure UEFI is not supported.</p></div>
+  <div class="gl card"><h3 data-ru="Нет AHCI">No AHCI yet</h3><p data-ru="SATA-диск в режиме AHCI невидим; файлы сессии лежат в RAM.">A SATA disk in AHCI mode is invisible; session files live in RAM.</p></div>
+  <div class="gl card"><h3 data-ru="Только PS/2">PS/2 keyboard</h3><p data-ru="USB-клавиатура без PS/2-эмуляции в BIOS пока не даёт ввода.">A USB-only keyboard without BIOS PS/2 emulation gives no input yet.</p></div>
+  <div class="gl card"><h3 data-ru="64 МБ памяти">64 MB of RAM</h3><p data-ru="Менеджер физической памяти использует только первые 64 МБ.">The physical memory manager uses the first 64 MB only.</p></div>
+ </div>
+</div></section>
+
+<section id="done" class="open"><div class="wrap">
+ <h2 data-ru="Недавно закрыто">Recently completed</h2>
+ <ul class="devlog" id="devlog"></ul>
+</div></section>
+</main>
+<footer class="gl"><div class="wrap"><span>© QlsOS · MPL-2.0</span><span><a href="https://github.com/qlsdev/QlsOS">GitHub ↗</a></span></div></footer>
+</body></html>
